@@ -1,0 +1,19 @@
+# Python cache faylları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual mühitlər
+venv/
+.venv/
+env/
+
+# Lokal SQLite baza faylları (init_db.py ilə yenidən yaradılır)
+*.db
+*.sqlite3
+
+# Əməliyyat sistemi və redaktor faylları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
