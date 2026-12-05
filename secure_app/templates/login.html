@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş — NV Lab Portal (Təhlükəsiz Versiya)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: #f8fafc;
+        }
+        p.subtitle {
+            font-size: 13.5px;
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+        .error-box {
+            background: rgba(239, 68, 68, 0.12);
+            border-left: 4px solid #ef4444;
+            color: #fca5a5;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        input:focus {
+            border-color: #34d399;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #059669;
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        button:hover {
+            background: #047857;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <span class="badge">Secure Version — Port 5001</span>
+        <h1>Daxili Giriş Sistemi</h1>
+        <p class="subtitle">Qorunan giriş portalı (SQLi, Hash, Rate Limit, XSS, CSRF).</p>
+
+        {% if error %}
+            <!-- HƏLL #4: '| safe' SİLİNDİ — Jinja2 avtomatik HTML escaping tətbiq edir -->
+            <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <!-- HƏLL #5: CSRF token qorunması əlavə edildi -->
+        <form method="POST" action="/login" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="username">İstifadəçi adı</label>
+            <input type="text" id="username" name="username" placeholder="məs: admin" maxlength="64" required>
+
+            <label for="password">Şifrə</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" maxlength="128" required>
+
+            <button type="submit">Daxil ol</button>
+        </form>
+
+        <div class="footer-note">
+            Təhlükəsizlik düzəlişləri tətbiq edilmiş versiya (127.0.0.1:5001)
+        </div>
+    </div>
+</body>
+</html>
